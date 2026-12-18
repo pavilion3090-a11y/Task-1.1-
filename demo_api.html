@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>API</title>
+</head>
+<body>
+
+    <button id="btnFetch">ดึงข้อมูลจาก API</button>
+
+    <p>Status Code: <span id="statusCode"></span></p>
+    <pre id="result"></pre>
+
+    <script>
+        const btn = document.getElementById('btnFetch');
+        const statusSpan = document.getElementById('statusCode');
+        const resultPre = document.getElementById('result');
+
+        btn.addEventListener('click', function() {
+            fetch('https://jsonplaceholder.typicode.com/users/999')
+                .then(function(response) {
+                    statusSpan.textContent = response.status;
+                    return response.json();
+                })
+                .then(function(data) {
+                    resultPre.textContent = JSON.stringify(data, null, 2);
+                });
+        });
+    </script>
+
+</body>
+</html>
